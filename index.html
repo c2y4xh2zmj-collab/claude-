@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glimmer Isle — 3D Platformer Prototype</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100%;
+        background: #0b1020;
+        font-family: "Trebuchet MS", "Comic Sans MS", Verdana, sans-serif;
+        user-select: none;
+      }
+      #app {
+        width: 100%;
+        height: 100%;
+      }
+      canvas {
+        display: block;
+      }
+
+      /* ---- HUD overlay (built by src/ui.js) ---- */
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        color: #fff;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      }
+      .hud-corner {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 22px;
+        font-weight: bold;
+      }
+      #hud-top-left {
+        top: 16px;
+        left: 16px;
+      }
+      #hud-top-right {
+        top: 16px;
+        right: 16px;
+        align-items: flex-end;
+      }
+      .hud-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(20, 30, 60, 0.45);
+        border-radius: 12px;
+        padding: 6px 14px;
+      }
+      #hearts span {
+        font-size: 24px;
+      }
+      .heart-empty {
+        opacity: 0.25;
+        filter: grayscale(1);
+      }
+      #message {
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28px;
+        font-weight: bold;
+        background: rgba(20, 30, 60, 0.55);
+        border-radius: 14px;
+        padding: 10px 24px;
+        opacity: 0;
+        transition: opacity 0.25s;
+        text-align: center;
+        max-width: 80%;
+      }
+      #center-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: rgba(8, 12, 28, 0.55);
+        text-align: center;
+      }
+      #center-overlay h1 {
+        font-size: 52px;
+        margin: 0;
+        color: #ffd94a;
+      }
+      #center-overlay p {
+        font-size: 20px;
+        margin: 0;
+        line-height: 1.6;
+      }
+      .hidden {
+        display: none !important;
+      }
+      #controls-hint {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 15px;
+        opacity: 0.85;
+        background: rgba(20, 30, 60, 0.45);
+        border-radius: 10px;
+        padding: 6px 14px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
